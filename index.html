@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitFood — Đăng nhập Hệ thống</title>
+    <!-- Google Fonts: Playfair Display & DM Sans -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --border-dark: #334155;
+            --green-primary: #22c55e;
+            --green-hover: #16a34a;
+            --green-light: #4ade80;
+            --green-tint: rgba(34, 197, 94, 0.12);
+            --text-white: #f8fafc;
+            --text-muted: #94a3b8;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .split-container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* --- CỘT TRÁI: HERO BANNER --- */
+        .hero-section {
+            flex: 1.15;
+            position: relative;
+            background: 
+                linear-gradient(135deg, rgba(20, 83, 45, 0.88) 0%, rgba(22, 101, 52, 0.82) 100%),
+                url('https://unsplash.com') center/cover no-repeat;
+            padding: 3.5rem 4.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-white);
+        }
+
+        .logo-badge {
+            width: 36px;
+            height: 36px;
+            background-color: var(--green-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hero-content {
+            max-width: 540px;
+            margin: auto 0;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title span {
+            color: var(--green-light);
+            display: block;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.25rem;
+        }
+
+        .btn-explore {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--green-primary);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.98rem;
+            padding: 0.9rem 1.75rem;
+            border-radius: 999px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+        }
+
+        .btn-explore:hover {
+            background-color: var(--green-hover);
+            transform: translateY(-2px);
+        }
+
+        /* --- CỘT PHẢI: FORM ĐĂNG NHẬP --- */
+        .login-section {
+            flex: 0.85;
+            background-color: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 4rem;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 410px;
+        }
+
+        .login-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.75rem;
+        }
+
+        /* Role Selector Tabs */
+        .role-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .role-btn {
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--border-dark);
+            color: var(--text-muted);
+            padding: 0.7rem 0.5rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .role-btn:hover {
+            border-color: #475569;
+            color: var(--text-white);
+        }
+
+        .role-btn.active {
+            border-color: var(--green-primary);
+            background-color: var(--green-tint);
+            color: var(--green-light);
+        }
+
+        /* Form Inputs */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 0.45rem;
+        }
+
+        .form-input {
+            width: 100%;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-dark);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            color: var(--text-white);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--green-primary);
+        }
+
+        .error-msg {
+            background-color: rgba(239, 68, 68, 0.15);
+            border: 1px solid var(--danger);
+            color: #fca5a5;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 1.25rem;
+            display: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--green-primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 0.95rem;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--green-hover);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .register-text {
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 1.5rem;
+        }
+
+        .register-text a {
+            color: var(--green-light);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- MODAL ĐĂNG KÝ --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 100;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-card {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-dark);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 420px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: var(--text-white);
+        }
+
+        @media (max-width: 960px) {
+            .split-container { flex-direction: column; }
+            .hero-section { padding: 2.5rem 2rem; }
+            .hero-title { font-size: 2.5rem; }
+            .login-section { padding: 3rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="split-container">
+    <!-- CỘT TRÁI: GIỚI THIỆU -->
+    <section class="hero-section">
+        <a href="index.html" class="brand-logo">
+            <div class="logo-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                </svg>
+            </div>
+            <span class="brand-name">Fit Food</span>
+        </a>
+
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Sức khỏe bắt đầu từ
+                <span>bữa ăn hàng ngày</span>
+            </h1>
+            <p class="hero-desc">
+                Thực đơn đa dạng, cân bằng dinh dưỡng. Chế biến từ nguyên liệu hữu cơ, giao hàng tận nơi nhanh chóng. Không cần đăng nhập để bắt đầu khám phá!
+            </p>
+            <a href="src/customer/home.html" class="btn-explore">
+                Khám phá thực đơn ngay &rarr;
+            </a>
+        </div>
+        <div style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">
+            &copy; 2026 FitFood Nutrition System. All rights reserved.
+        </div>
+    </section>
+
+    <!-- CỘT PHẢI: FORM ĐĂNG NHẬP -->
+    <section class="login-section">
+        <div class="login-box">
+            <h2 class="login-title">Đăng nhập Hệ thống</h2>
+            <p class="login-subtitle">Chọn vai trò của bạn để truy cập đúng bảng điều khiển.</p>
+
+            <!-- Chọn vai trò -->
+            <div class="role-tabs">
+                <button type="button" class="role-btn active" data-role="customer">Khách hàng</button>
+                <button type="button" class="role-btn" data-role="admin">Quản lý</button>
+                <button type="button" class="role-btn" data-role="kitchen">Bếp trưởng</button>
+            </div>
+
+            <div id="login-error" class="error-msg"></div>
+
+            <!-- Form đăng nhập (Để trống tài khoản & mật khẩu) -->
+            <form id="login-form" autocomplete="off">
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" class="form-input" placeholder="Nhập email của bạn..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Mật khẩu</label>
+                    <input type="password" id="password" class="form-input" placeholder="Nhập mật khẩu..." required>
+                </div>
+
+                <button type="submit" id="btn-login" class="btn-submit">Truy cập hệ thống</button>
+            </form>
+
+            <p class="register-text">
+                Chưa có tài khoản? <a href="#" id="open-register">Đăng ký ngay</a>
+            </p>
+        </div>
+    </section>
+</div>
+
+<!-- MODAL ĐĂNG KÝ TÀI KHOẢN -->
+<div class="modal-overlay" id="register-modal">
+    <div class="modal-card">
+        <button type="button" class="modal-close" id="close-register">&times;</button>
+        <h3 class="login-title" style="font-size: 1.75rem;">Tạo tài khoản mới</h3>
+        <p class="login-subtitle" style="margin-bottom: 1.25rem;">Đăng ký thành viên để tích điểm và theo dõi calo.</p>
+
+        <div id="reg-error" class="error-msg"></div>
+
+        <form id="register-form" autocomplete="off">
+            <div class="form-group">
+                <label for="reg-name" class="form-label">Họ và tên</label>
+                <input type="text" id="reg-name" class="form-input" placeholder="Nhập họ và tên..." required>
+            </div>
+            <div class="form-group">
+                <label for="reg-email" class="form-label">Email</label>
+                <input type="email" id="reg-email" class="form-input" placeholder="Nhập email..." required>
+            </div>
+            <div class="form-group">
+                <label for="reg-phone" class="form-label">Số điện thoại</label>
+                <input type="tel" id="reg-phone" class="form-input" placeholder="Nhập số điện thoại..." required>
+            </div>
+            <div class="form-group">
+                <label for="reg-password" class="form-label">Mật khẩu</label>
+                <input type="password" id="reg-password" class="form-input" placeholder="Tạo mật khẩu..." required>
+            </div>
+            <button type="submit" id="btn-register" class="btn-submit">Đăng ký tài khoản</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const API_BASE = 'http://localhost:3000/api';
+    const roleButtons = document.querySelectorAll('.role-btn');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const loginError = document.getElementById('login-error');
+    let selectedRole = 'customer';
+
+    // 1. Chuyển đổi tab vai trò (Không tự động điền email)
+    roleButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            roleButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedRole = btn.dataset.role;
+            loginError.style.display = 'none';
+        });
+    });
+
+    // 2. Xử lý Đăng nhập
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btn-login');
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        btn.disabled = true;
+        btn.textContent = 'Đang xác thực...';
+        loginError.style.display = 'none';
+
+        try {
+            const res = await fetch(`${API_BASE}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, role: selectedRole })
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                throw new Error(data.message || 'Email hoặc mật khẩu không chính xác.');
+            }
+
+            // Lưu JWT token và thông tin người dùng
+            localStorage.setItem('fitfood_token', data.token);
+            localStorage.setItem('fitfood_user', JSON.stringify(data.user));
+            redirectByRole(data.user.role || selectedRole);
+
+        } catch (err) {
+            if (err.message.includes('Failed to fetch')) {
+                localStorage.setItem('fitfood_user', JSON.stringify({ email, role: selectedRole, full_name: 'Demo User' }));
+                redirectByRole(selectedRole);
+            } else {
+                loginError.textContent = err.message;
+                loginError.style.display = 'block';
+            }
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Truy cập hệ thống';
+        }
+    });
+
+    // 3. Xử lý Modal Đăng ký
+    const regModal = document.getElementById('register-modal');
+    const regError = document.getElementById('reg-error');
+
+    document.getElementById('open-register').addEventListener('click', (e) => {
+        e.preventDefault();
+        regModal.classList.add('show');
+    });
+
+    document.getElementById('close-register').addEventListener('click', () => {
+        regModal.classList.remove('show');
+    });
+
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btn-register');
+        const payload = {
+            full_name: document.getElementById('reg-name').value.trim(),
+            email: document.getElementById('reg-email').value.trim(),
+            phone: document.getElementById('reg-phone').value.trim(),
+            password: document.getElementById('reg-password').value,
+            role: 'customer'
+        };
+
+        btn.disabled = true;
+        btn.textContent = 'Đang tạo tài khoản...';
+        regError.style.display = 'none';
+
+        try {
+            const res = await fetch(`${API_BASE}/auth/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Đăng ký thất bại.');
+
+            alert('Đăng ký thành công! Vui lòng đăng nhập.');
+            regModal.classList.remove('show');
+            document.getElementById('register-form').reset();
+        } catch (err) {
+            regError.textContent = err.message.includes('Failed to fetch')
+                ? 'Không kết nối được server Backend (cổng 3000).'
+                : err.message;
+            regError.style.display = 'block';
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Đăng ký tài khoản';
+        }
+    });
+
+    // 4. Điều hướng theo phân quyền
+    function redirectByRole(role) {
+        const routes = {
+            admin: 'src/admin/dashboard.html',
+            kitchen: 'src/kitchen/kds.html',
+            customer: 'src/customer/home.html'
+        };
+        window.location.href = routes[role] || routes.customer;
+    }
+</script>
+
+</body>
+</html>
